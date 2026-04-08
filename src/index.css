@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 215 25% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 15%;
+
+    /* Deep Navy - Professional & Trustworthy */
+    --primary: 215 45% 25%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Soft Gray for secondary elements */
+    --secondary: 214 20% 95%;
+    --secondary-foreground: 215 25% 25%;
+
+    --muted: 214 20% 96%;
+    --muted-foreground: 215 15% 50%;
+
+    /* Warm Amber Accent - Approachable & Inviting */
+    --accent: 35 85% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 20% 88%;
+    --input: 214 20% 90%;
+    --ring: 215 45% 25%;
+
+    --radius: 0.75rem;
+    
+    /* Custom tokens for landing page */
+    --hero-gradient-start: 215 50% 20%;
+    --hero-gradient-end: 215 45% 35%;
+    --accent-glow: 35 85% 55%;
+    
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+    --shadow-accent: 0 4px 20px hsla(var(--accent-glow) / 0.25);
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 215 50% 8%;
+    --foreground: 0 0% 95%;
+
+    --card: 215 45% 12%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 215 45% 12%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 35 85% 55%;
+    --primary-foreground: 215 50% 10%;
+
+    --secondary: 215 35% 18%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 215 35% 18%;
+    --muted-foreground: 215 10% 60%;
+
+    --accent: 35 85% 55%;
+    --accent-foreground: 215 50% 10%;
+
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 0 0% 95%;
+
+    --border: 215 30% 20%;
+    --input: 215 30% 20%;
+    --ring: 35 85% 55%;
+    
+    --hero-gradient-start: 215 55% 15%;
+    --hero-gradient-end: 215 50% 25%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
