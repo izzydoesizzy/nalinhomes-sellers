@@ -1,152 +1,62 @@
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
-import { CheckCircle } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
+import { Calendar, Mail, Phone } from "lucide-react";
 
 export const SellerCTA = () => {
-  const { toast } = useToast();
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    address: "",
-  });
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    toast({
-      title: "Request Received!",
-      description: "I'll contact you within 24 hours with your free home valuation.",
-    });
-    setFormData({ name: "", email: "", phone: "", address: "" });
-  };
-
-  const benefits = [
-    "I cover upfront costs (staging, photography, cleaning)",
-    "Done-for-you service. I coordinate everything",
-    "Personal outreach to every showing agent for feedback",
-    "Calm, consultative approach. Never pushy",
-    "99% word of mouth, 3 generations of client relationships",
-  ];
-
   return (
-    <section id="valuation" className="py-32 bg-gradient-to-br from-primary to-primary/90 relative overflow-hidden">
+    <section id="contact" className="py-32 bg-gradient-to-br from-primary to-primary/90 relative overflow-hidden">
+      {/* Background Pattern */}
       <div className="absolute inset-0 opacity-5">
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage:
-              "linear-gradient(30deg, #000 12%, transparent 12.5%, transparent 87%, #000 87.5%, #000), linear-gradient(150deg, #000 12%, transparent 12.5%, transparent 87%, #000 87.5%, #000), linear-gradient(30deg, #000 12%, transparent 12.5%, transparent 87%, #000 87.5%, #000), linear-gradient(150deg, #000 12%, transparent 12.5%, transparent 87%, #000 87.5%, #000)",
-            backgroundSize: "80px 140px",
-            backgroundPosition: "0 0, 0 0, 40px 70px, 40px 70px",
-          }}
-        />
+        <div className="absolute inset-0" style={{
+          backgroundImage: `radial-gradient(circle at 2px 2px, white 1px, transparent 0)`,
+          backgroundSize: '40px 40px'
+        }} />
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
-        <div className="w-full lg:max-w-[80%] mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            {/* Left Column - Benefits */}
-            <div className="text-white">
-              <h2 className="text-4xl md:text-5xl font-extrabold mb-4">
-                Ready to Sell Without the Stress?
-              </h2>
-              <p className="text-lg text-slate-200 mb-8">
-                Let's start with a no-pressure consultation to understand your situation and goals. I'm here to help, not to push.
-              </p>
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-4xl md:text-5xl font-bold text-primary-foreground mb-6">
+            Ready to Sell Your Home?
+          </h2>
+          <p className="text-xl text-primary-foreground/90 mb-12 leading-relaxed">
+            Let's have a no-pressure conversation about your goals, timeline, and how to get the best result for your home. Book a discovery call today.
+          </p>
 
-              {/* Urgency Banner - removed to match presentation style */}
-
-              <div className="space-y-4">
-                {benefits.map((benefit, index) => (
-                  <div key={index} className="flex items-start gap-3">
-                    <CheckCircle className="h-6 w-6 text-accent flex-shrink-0 mt-1" />
-                    <span className="text-lg text-slate-200">{benefit}</span>
-                  </div>
-                ))}
-              </div>
+          <div className="grid md:grid-cols-3 gap-6 mb-12">
+            <div className="bg-primary-foreground/10 backdrop-blur-sm rounded-lg p-6 border border-primary-foreground/20">
+              <Calendar className="w-10 h-10 text-accent mx-auto mb-3" />
+              <h3 className="font-semibold text-primary-foreground mb-2">Book a Call</h3>
+              <p className="text-sm text-primary-foreground/80">Schedule a convenient time</p>
             </div>
-
-            {/* Right Column - Form */}
-            <div className="bg-white rounded-2xl p-8 shadow-2xl">
-              <h3 className="text-2xl font-bold text-slate-900 mb-2">
-                Request Your Free Valuation
-              </h3>
-              <p className="text-slate-600 mb-6">
-                Fill out the quick form below and I'll get back to you within 24 hours.
-              </p>
-              
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div>
-                  <Label htmlFor="name">Full Name</Label>
-                  <Input
-                    id="name"
-                    required
-                    value={formData.name}
-                    onChange={(e) =>
-                      setFormData({ ...formData, name: e.target.value })
-                    }
-                    className="mt-1"
-                  />
-                </div>
-
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <Label htmlFor="email">Email</Label>
-                    <Input
-                      id="email"
-                      type="email"
-                      required
-                      value={formData.email}
-                      onChange={(e) =>
-                        setFormData({ ...formData, email: e.target.value })
-                      }
-                      className="mt-1"
-                    />
-                  </div>
-
-                  <div>
-                    <Label htmlFor="phone">Phone</Label>
-                    <Input
-                      id="phone"
-                      type="tel"
-                      required
-                      value={formData.phone}
-                      onChange={(e) =>
-                        setFormData({ ...formData, phone: e.target.value })
-                      }
-                      className="mt-1"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <Label htmlFor="address">Property Address</Label>
-                  <Input
-                    id="address"
-                    required
-                    placeholder="123 Main St, Toronto, ON"
-                    value={formData.address}
-                    onChange={(e) =>
-                      setFormData({ ...formData, address: e.target.value })
-                    }
-                    className="mt-1"
-                  />
-                </div>
-
-                <Button type="submit" className="w-full bg-primary hover:bg-primary/90" size="lg">
-                  Get My Free Valuation
-                </Button>
-                
-                <p className="text-xs text-slate-500 text-center mt-3">
-                  No obligations. Your information is kept confidential.
-                </p>
-              </form>
+            <div className="bg-primary-foreground/10 backdrop-blur-sm rounded-lg p-6 border border-primary-foreground/20">
+              <Mail className="w-10 h-10 text-accent mx-auto mb-3" />
+              <h3 className="font-semibold text-primary-foreground mb-2">Send an Email</h3>
+              <p className="text-sm text-primary-foreground/80">nalinksharma@gmail.com</p>
+            </div>
+            <div className="bg-primary-foreground/10 backdrop-blur-sm rounded-lg p-6 border border-primary-foreground/20">
+              <Phone className="w-10 h-10 text-accent mx-auto mb-3" />
+              <h3 className="font-semibold text-primary-foreground mb-2">Call Direct</h3>
+              <p className="text-sm text-primary-foreground/80">+1 (416) 726-3274</p>
             </div>
           </div>
+
+          <Button
+            size="lg"
+            asChild
+            className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold text-lg md:text-xl px-6 md:px-12 py-6 md:py-8 pr-12 md:pr-16 shadow-accent transition-all hover:scale-105 w-full sm:w-auto max-w-full whitespace-normal text-center inline-flex items-center justify-center leading-none relative"
+          >
+            <a
+              href="https://nalinsharma.typeform.com/to/oL4xoLAS"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span className="w-full text-center">Book Your Free Consultation</span>
+              <Calendar className="h-6 w-6 absolute right-6 md:right-8" />
+            </a>
+          </Button>
+
+          <p className="text-primary-foreground/70 mt-6 text-sm">
+            No commitment required • 30-minute consultation • Get all your questions answered
+          </p>
         </div>
       </div>
     </section>
